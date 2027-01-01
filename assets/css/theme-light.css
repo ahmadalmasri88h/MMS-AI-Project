@@ -1,0 +1,203 @@
+/* V5: light academic palette and original CSS-only AI/media artwork. */
+@font-face {
+  font-family: "MMS Lama";
+  src: local("Lama Sans Bold Condensed"), local("Lama Sans Condensed Bold"), local("LamaSans-BoldCondensed"), local("LamaSansCondensed-Bold"), local("Lama Sans Condensed");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "MMS Arabic Fallback";
+  src: url("../fonts/NotoSansArabic-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "MMS Arabic Fallback";
+  src: url("../fonts/NotoSansArabic-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+}
+/* Optional licensed webfont declarations can be added in lama-webfont.css. */
+:root {
+  color-scheme: light;
+  --bg: #eaf3f8;
+  --surface: #ffffffed;
+  --surface2: #e7f2f5;
+  --line: #cbdde7;
+  --text: #172f46;
+  --muted: #456078;
+  --accent: #057674;
+  --accent2: #075d66;
+  --radius: 20px;
+  --panel-shadow: 0 8px 26px #1e58730a, 0 2px 6px #1e587306;
+}
+body {
+  position: relative; isolation: isolate;
+  background: linear-gradient(130deg,#f3f8fb 0%,#e7f1f7 42%,#edf6f6 76%,#e4f0f7 100%);
+  background-attachment: fixed;
+  font-family: "MMS Lama Web", "MMS Lama", "Lama Sans Bold Condensed", "Lama Sans Condensed Bold", "MMS Arabic Fallback", "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: 15px; line-height: 1.85;
+}
+h1,h2,h3 { letter-spacing: 0; font-weight: 750; }
+h1 { line-height: 1.36; }
+h2 { line-height: 1.48; }
+h3 { line-height: 1.55; }
+a:hover { color: #075d66; }
+:focus-visible { outline: 3px solid #087c89; outline-offset: 3px; }
+
+/* All motifs are abstract decorative CSS, not generated or processed study images. */
+.ambient-art { pointer-events: none; position: fixed; inset: 0; z-index: -1; overflow: hidden; color: #176f96; }
+.ambient-art::before {
+  content: ""; position: absolute; inset: 0; opacity: .31;
+  background-image: radial-gradient(circle,#6b94ac4f 1px,transparent 1.5px);
+  background-size: 27px 27px;
+  mask-image: radial-gradient(ellipse at 9% 78%,#000 0%,transparent 42%),radial-gradient(ellipse at 98% 15%,#000 0%,transparent 40%);
+}
+.ambient-art::after {
+  content: ""; position: absolute; top: -25vw; left: -19vw; width: 65vw; height: 65vw;
+  border-radius: 50%; border: 1px solid #74a8ca35;
+  box-shadow: 0 0 0 32px #4598b609,0 0 0 65px #4598b609,0 0 0 100px #4598b60a;
+  transform: rotate(-20deg);
+}
+.ambient-chip {
+  position: absolute; top: 14%; right: -44px; width: 235px; height: 235px; opacity: .105;
+  transform: rotate(-14deg); border: 2px solid currentColor; border-radius: 32px;
+  box-shadow: inset 0 0 0 13px #dceaf2, inset 0 0 0 15px currentColor;
+  background: repeating-linear-gradient(90deg,currentColor 0 1px, transparent 1px 28px) center / 100% 1px no-repeat,
+              repeating-linear-gradient(0deg,currentColor 0 1px, transparent 1px 28px) center / 1px 100% no-repeat;
+}
+.ambient-chip::before {
+  content: ""; position: absolute; inset: 64px; border: 3px solid currentColor; border-radius: 14px;
+  background: radial-gradient(circle at center,currentColor 0 3px,transparent 4px) center / 18px 18px;
+}
+.ambient-chip::after {
+  content: ""; position: absolute; inset: -19px 36px;
+  background: repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 20px) top / 100% 15px no-repeat,
+  repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 20px) bottom / 100% 15px no-repeat;
+}
+.ambient-network { position: absolute; left: -35px; top: 20%; width: 260px; height: 250px; opacity: .12; transform: rotate(12deg); }
+.ambient-network i { position: absolute; width: 15px; height: 15px; border-radius: 50%; background: #e9f4f9; border: 2px solid currentColor; }
+.ambient-network i:nth-child(1){left:10%;top:20%}.ambient-network i:nth-child(2){left:41%;top:7%}
+.ambient-network i:nth-child(3){left:52%;top:43%}.ambient-network i:nth-child(4){left:84%;top:27%}
+.ambient-network i:nth-child(5){left:16%;top:69%}.ambient-network i:nth-child(6){left:68%;top:83%}
+.ambient-network b { position: absolute; height: 2px; background: currentColor; transform-origin: left center; }
+.ambient-network b:nth-of-type(1){left:13%;top:23%;width:35%;transform:rotate(-22deg)}
+.ambient-network b:nth-of-type(2){left:44%;top:10%;width:39%;transform:rotate(73deg)}
+.ambient-network b:nth-of-type(3){left:55%;top:46%;width:35%;transform:rotate(-25deg)}
+.ambient-network b:nth-of-type(4){left:19%;top:73%;width:45%;transform:rotate(-35deg)}
+.ambient-network b:nth-of-type(5){left:56%;top:47%;width:42%;transform:rotate(68deg)}
+.ambient-network b:nth-of-type(6){left:14%;top:23%;width:50%;transform:rotate(85deg)}
+.ambient-film {
+  position: absolute; right: 3%; bottom: 8%; width: 220px; height: 140px; transform: rotate(12deg); opacity: .115; border: 2px solid currentColor; border-radius: 14px;
+  background: repeating-linear-gradient(90deg,currentColor 0 13px,transparent 13px 23px) top 8px center / calc(100% - 24px) 9px no-repeat,
+  repeating-linear-gradient(90deg,currentColor 0 13px,transparent 13px 23px) bottom 8px center / calc(100% - 24px) 9px no-repeat;
+}
+.ambient-film::before { content:""; position: absolute; inset: 27px 12px; border: 2px solid currentColor; border-radius: 8px; }
+.ambient-film::after { content:""; position:absolute; top: 50%; left:50%; width:0;height:0; transform:translate(-35%,-50%);border-top:20px solid transparent;border-bottom:20px solid transparent;border-left:33px solid currentColor; }
+.ambient-wave { position: absolute; left: 3%; bottom: 15%; width: 225px; height: 110px; display:flex; gap:9px; align-items:center; justify-content:center; opacity: .115; transform:rotate(-12deg); }
+.ambient-wave i { display:block;width:6px;border-radius:10px;background:currentColor;height:var(--h); }
+.ambient-wave i:nth-child(1){--h:20%}.ambient-wave i:nth-child(2){--h:40%}.ambient-wave i:nth-child(3){--h:67%}.ambient-wave i:nth-child(4){--h:34%}.ambient-wave i:nth-child(5){--h:84%}.ambient-wave i:nth-child(6){--h:100%}.ambient-wave i:nth-child(7){--h:54%}.ambient-wave i:nth-child(8){--h:78%}.ambient-wave i:nth-child(9){--h:41%}.ambient-wave i:nth-child(10){--h:22%}
+.ambient-photo { position:absolute; left:29%; bottom:-33px; width:170px;height:120px;border:2px solid currentColor;border-radius:14px;opacity:.085;transform:rotate(18deg);overflow:hidden; }
+.ambient-photo::before {content:"";position:absolute;top:17px;left:25px;border:3px solid currentColor;border-radius:50%;width:20px;height:20px;}
+.ambient-photo::after {content:"";position:absolute;left:40px;bottom:-38px; width:95px;height:95px;border:3px solid currentColor;transform:rotate(45deg);box-shadow:42px -42px 0 -3px #176f9633,42px -42px 0 0 currentColor;}
+
+.site-header { background: #f9fcffeb; border-color: #cddfe9; backdrop-filter: blur(15px); box-shadow:0 2px 18px #335b6f0a; }
+.brand { color:var(--text); }
+.brand-mark { border:1px solid #ccdfe8; box-shadow:0 2px 6px #2751680c; }
+.brand-name { font-size:1.04rem; }
+.brand-en { color:#527286; font-weight:650; }
+.nav a { color:#405c70; }
+.nav a[aria-current="page"] { color:#066969; background:#deefef; box-shadow:inset 0 -2px #0e8880; }
+.nav a:hover { color:var(--accent); background:#e8f3f5; }
+.menu-toggle { color:var(--text); background:#fff; }
+.hero { background:radial-gradient(ellipse at 80% 10%,#ffffffa6,transparent 68%),radial-gradient(ellipse at 8% 65%,#c9e6ef62,transparent 60%); padding-top: 76px; }
+.hero h1 { color:#173951; }
+.hero h1 span { color:#087a7e; }
+.hero-copy p { color:#425e72; }
+.eyebrow { color:#08777a; font-weight:750; }
+.btn { color:#fff; background:#087674; border-color:#087674; box-shadow:0 5px 13px #08767424; }
+.btn:hover { background:#085e63; border-color:#085e63; color:#fff; }
+.btn.secondary { background:#fdfefed9; border-color:#b9cfdd; color:#24475c; box-shadow:none; }
+.btn.secondary:hover { color:#075d66; background:#e2f1f3; border-color:#73b2bb; }
+.hero-media { border:4px solid #fff; outline:1px solid #c1d9e3; box-shadow:0 20px 46px #234d6830; background:#e1edf3; }
+.hero-caption, .hero-caption strong { color:#fff; }
+.hero-caption span { color:#dcebef; }
+.hero-caption .label { color:#dafff7; background:#124b4ed9; border-color:#a3e4d880; }
+.section + .section { border-color:#b8d1de80; }
+.section-heading h2 { color:#173951; }
+.card,.media-panel,.workflow>div { background:#fffefef2; box-shadow:var(--panel-shadow); border-color:#cedfe9; }
+.hover-card:hover { border-color:#64aeb3; box-shadow:0 12px 28px #1f789719; }
+.tag { background:#e8f4f3; color:#075f66; border-color:#c3dfdf; }
+.card-link { color:#087674; }
+.page-intro { background:linear-gradient(100deg,#e1f1f3bc,#f9fcffb5 58%,#e3eff7b0); border-color:#c3d9e4; }
+.page-intro h1 { color:#193a52; }
+.academic-card { background:linear-gradient(115deg,#e1f2f3f2,#fdfefef6 68%); border-color:#bdd9e2; box-shadow:var(--panel-shadow); }
+.academic-university { color:#076d72; }
+.academic-university span { color:#356b7d; border-color:#bad5e0; background:#f7fcfc; }
+.academic-details div { border-color:#b6d2de; }
+.mini-btn { background:#f4fafb; color:#284a5f; border-color:#c3d7e1; }
+.mini-btn:hover,.mini-btn.active,.mini-btn[aria-pressed="true"] { background:#e3f2f1; color:#065d65; border-color:#71b4b6; }
+.note { background:#e1f0f0ee; color:#28515d; border-right-color:#087779; }
+.note strong { color:#075c63; }
+.results-table th { background:#daedef; color:#154e61; }
+.results-table td { background:#fcfdfdf2; }
+.tool-card .detail { color:var(--muted); }
+.compare-results,.detail-toolbar,.detail-photo,.zoom-control,.photo-dialog,.select-image select { background:#fffefef5; box-shadow:var(--panel-shadow); }
+.detail-photo-after { border-color:#78b4b7; }
+.ai-field-card.featured-field { background:linear-gradient(140deg,#d9eff0,#f6fcfb); border-color:#88c2c2; }
+.footer { background:#e1eef4ed; border-color:#c6dce7; color:#456178; }
+.footer strong { color:#24485e; }
+.thumbnail-rail { scrollbar-color:#91b5c5 #e3edf3; }
+.thumbnail-btn { background:#f9fcfd; border-color:#b8cfdb; box-shadow:0 2px 6px #224c650b; }
+.thumbnail-btn:hover,.thumbnail-btn.active { background:#dcefef; border-color:#0a8c88; }
+.thumbnail-btn .thumbnail-fallback { background:#e1edf3; color:#35576a; }
+.image-placeholder { background:repeating-linear-gradient(45deg,#dceaf1,#dceaf1 10px,#e6f0f5 10px,#e6f0f5 20px);color:#34566d; }
+.media-error { background:#fff5e8; color:#8d461e; border-color:#e5c4a4; }
+.detail-viewport .detail-placeholder { background:#e6eff4; color:#36566a; }
+/* Dark viewing canvases preserve natural photographic and video contrast. */
+.photo-view,.image-shell,.compare-stage,.compare-stage img,.detail-viewport { background:#15222c; }
+.photo-view,.image-shell,.video-box { border-color:#bbcdd7; }
+.video-box,.video-box video { background:#0b1520; color-scheme:dark; }
+.photo-view .photo-label { background:#172f46ec; color:#f5fbff; }
+.compare-badge { background:#172d40ed; color:white; }
+.compare-badge.after-label { background:#076768ee; color:white; border-color:#90c7c7; }
+.compare-handle { background:#fff; color:#15384b; }
+.photo-dialog::backdrop { background:#10283bbb; }
+.skip-link { background:#087674; color:white; }
+@media (max-width:1020px){
+  .header-inner { gap:12px; }
+  .menu-toggle { display:inline-block; }
+  .nav { display:none; position:absolute; inset-inline:0; top:74px; padding:12px 15px; background:#f8fcfffa; border-bottom:1px solid #bbd4e0; box-shadow:0 8px 14px #214c6311; }
+  .nav.open { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .nav a { font-size:.89rem; padding:10px; white-space:normal; }
+}
+@media (max-width:800px){
+  .hero { padding-top:44px; }
+  .ambient-chip { width:175px;height:175px;right:-60px; }
+  .ambient-chip::before { inset:45px; }
+  .ambient-network { left:-100px;opacity:.09; }
+  .ambient-film { right:-57px;opacity:.09; }
+  .ambient-wave { left:-70px;opacity:.09; }
+}
+@media (max-width:520px){.brand-name{font-size:.92rem}.ambient-photo{display:none}.academic-details{gap:12px 8px}.academic-details div{padding-inline-start:8px}}
+
+/* Accessible subtitle language switcher below processed videos only. */
+.caption-picker {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 9px 14px;
+  padding: 11px 14px; background: #f3f9fc; border-top: 1px solid #c7dce5; color: var(--text);
+  direction: rtl;
+}
+.caption-picker-title { font-size: .83rem; font-weight: 700; color: #35586d; flex: 0 0 auto; }
+.caption-picker-options { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.caption-picker .caption-language { font-size: .83rem; font-weight: 650; min-height: 36px; line-height: 1.6; padding: 6px 12px; }
+.caption-picker .caption-language[aria-pressed="true"] { background: #087674; border-color: #087674; color: #fff; }
+.caption-picker .caption-language[aria-pressed="true"]:hover { background: #085e63; border-color: #085e63; }
+.caption-picker-status { flex: 0 0 100%; color: #426174; font-size: .76rem; }
+@media(max-width:520px) {
+  .caption-picker { padding: 9px 10px; gap: 7px; }
+  .caption-picker-title { flex-basis: 100%; }
+  .caption-picker .caption-language { padding-inline: 9px; font-size: .8rem; }
+}

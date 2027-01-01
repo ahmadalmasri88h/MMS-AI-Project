@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="مشروع أكاديمي لتجربة أدوات الذكاء الاصطناعي في معالجة الوسائط المتعددة ضمن مجال البنية التحتية.">
+<title>المقارنة التفاعلية | الوسائط المتعددة والذكاء الاصطناعي</title>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/theme-light.css">
+<link rel="stylesheet" href="assets/css/lama-webfont.css">
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</head>
+<body>
+<div class="ambient-art" aria-hidden="true">
+  <span class="ambient-chip"></span>
+  <span class="ambient-network"><i></i><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b><b></b><b></b><b></b></span>
+  <span class="ambient-film"></span>
+  <span class="ambient-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  <span class="ambient-photo"></span>
+</div>
+<a href="#main" class="skip-link">انتقل إلى المحتوى</a>
+<header class="site-header"><div class="container header-inner">
+<a href="index.html" class="brand"><img class="brand-mark" src="assets/images/svu-logo.png" alt="شعار الجامعة الافتراضية السورية" width="60" height="60"><span class="brand-name">مختبر الوسائط المتعددة<span class="brand-en">MULTIMEDIA LAB</span></span></a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">القائمة</button>
+<nav id="site-nav" class="nav" aria-label="الملاحة الرئيسية"><a href="index.html">الرئيسية</a><a href="infrastructure.html">البنية التحتية</a><a href="original.html">قبل المعالجة</a><a href="enhanced.html">بعد المعالجة</a><a href="compare.html" aria-current="page">المقارنة</a><a href="tools.html">الأدوات والنتائج</a></nav>
+</div></header>
+<main id="main"><section class="page-intro"><div class="container"><div class="breadcrumb"><a href="index.html">الرئيسية</a> / قارن قبل المعالجة وبعدها</div><h1>قارن قبل المعالجة وبعدها</h1><p>اختبر الفرق بين النسختين بصرياً وسمعياً. تعرض الواجهة أبعاد الصور المقروءة من الملفات الفعلية دون افتراض قيم غير مقاسة.</p></div></section><section class="section"><div class="container"><div class="section-heading"><div><h2>مقارنة الصور</h2><p>اختر صورة وحرّك الشريط لمقارنة الصورة الأصلية مع الصورة المعالجة.</p></div></div>
+<div class="compare-layout">
+<div><div class="select-image"><button class="mini-btn" id="prev-photo" type="button" aria-label="الصورة السابقة">السابق</button><select id="photo-select" aria-label="اختر الصورة"></select><button class="mini-btn" id="next-photo" type="button" aria-label="الصورة التالية">التالي</button></div>
+<div id="compare-stage" class="compare-stage" style="--split:50%">
+<img id="img-after" class="after" alt="الصورة بعد المعالجة">
+<img id="img-before" class="before" alt="الصورة قبل المعالجة">
+<div class="compare-badge before-label" lang="ar" dir="rtl">قبل</div><div class="compare-badge after-label" lang="ar" dir="rtl">بعد</div>
+<div class="compare-line" aria-hidden="true"><div class="compare-handle">↔</div></div>
+</div>
+<input class="compare-slider" id="compare-slider" type="range" min="0" max="100" value="50" aria-label="نسبة عرض الصورة الأصلية">
+<div class="status">نسبة عرض الأصل: <bdi id="split-value">50%</bdi></div><div class="status" id="compare-status" aria-live="polite"></div></div>
+<aside class="card compare-results"><h3>دقة الصورة</h3><div class="meta-list">
+<div class="meta-row"><span>قبل المعالجة · بكسل</span><strong id="dim-before">—</strong></div>
+<div class="meta-row"><span>بعد المعالجة · بكسل</span><strong id="dim-after">—</strong></div>
+<div class="meta-row"><span>نسبة عدد البكسلات</span><strong id="ratio">—</strong></div>
+<div class="meta-row"><span>عدد البكسلات قبل المعالجة</span><strong id="pixels-before">—</strong></div>
+<div class="meta-row"><span>عدد البكسلات بعد المعالجة</span><strong id="pixels-after">—</strong></div></div>
+<p>زيادة الأبعاد لا تعني بالضرورة استعادة تفاصيل حقيقية مفقودة. افحص الحواف والكتابات وأي أثر اصطناعي.</p></aside>
+</div>
+<section class="detail-compare" aria-labelledby="detail-compare-heading">
+<div class="section-heading"><div><h2 id="detail-compare-heading">مقارنة التفاصيل بالتكبير المتزامن</h2><p>حرّك المؤشر فوق أي من الصورتين لتفحّص المنطقة المقابلة في الأخرى بنفس معامل التكبير. يُحافظ على موضع العرض عند مغادرة الصورة.</p></div></div>
+<div class="detail-toolbar">
+  <div class="detail-zoom-control"><label for="detail-zoom">معامل التكبير</label><input id="detail-zoom" type="range" min="100" max="800" value="400" step="50"><output id="detail-zoom-value" for="detail-zoom">400%</output></div>
+  <div class="detail-actions"><button type="button" class="mini-btn" id="detail-lock" aria-pressed="false">تثبيت الموضع</button><button type="button" class="mini-btn" id="detail-reset">إعادة الضبط</button></div>
+</div>
+<div class="detail-grid">
+  <article class="detail-photo"><div class="detail-photo-head"><h3>قبل المعالجة</h3><span id="detail-dim-before" dir="ltr">—</span></div><div class="detail-viewport" id="detail-view-before" tabindex="0" role="group" aria-label="تكبير الصورة الأصلية؛ استخدم مفاتيح الأسهم لتحريك المنظر" aria-describedby="detail-controls-hint"><img id="detail-img-before" alt="تفاصيل الصورة الأصلية" draggable="false"><p class="detail-placeholder" hidden>تعذّر تحميل الصورة الأصلية</p></div></article>
+  <article class="detail-photo detail-photo-after"><div class="detail-photo-head"><h3>بعد المعالجة</h3><span id="detail-dim-after" dir="ltr">—</span></div><div class="detail-viewport" id="detail-view-after" tabindex="0" role="group" aria-label="تكبير الصورة المعالجة؛ استخدم مفاتيح الأسهم لتحريك المنظر" aria-describedby="detail-controls-hint"><img id="detail-img-after" alt="تفاصيل الصورة المعالجة" draggable="false"><p class="detail-placeholder" hidden>تعذّر تحميل الصورة المعالجة</p></div></article>
+</div>
+<div class="detail-bottom"><p id="detail-controls-hint" class="status">يمكنك استخدام الفأرة أو السحب باللمس أو مفاتيح الأسهم. غيّر الصورة من القائمة الموجودة أعلى المقارنة.</p><span id="detail-status" class="status" aria-live="polite"></span></div>
+<div class="note"><strong>كيف نقيّم النتيجة؟</strong> اختر منطقة دقيقة مثل الكتابات والحواف والمنافذ وقارنها بنفس التكبير. إذا كانت الصورة الأصلية واضحة، فقد يكون أثر رفع الدقة محدوداً بصرياً. وقد تُنتج خوارزمية التحسين تفاصيل تقديرية لا تطابق الواقع تماماً.</div>
+</section>
+</div></section><section class="section"><div class="container"><div class="section-heading"><div><h2>مقارنة الصوت</h2><p>استمع إلى التسجيلين، ويمكنك التبديل بينهما من موضع الاستماع نفسه.</p></div></div>
+<div id="audio-switch"><div class="grid-two"><div class="media-panel"><h3>قبل المعالجة</h3><audio controls preload="none" data-kind="original" id="audio-original" aria-label="التسجيل الصوتي"></audio><button class="mini-btn" type="button" data-switch-audio="original" aria-pressed="false" style="margin-top:13px">استمع إلى الأصل</button></div><div class="media-panel"><h3>بعد المعالجة</h3><audio controls preload="none" data-kind="enhanced" id="audio-enhanced" aria-label="التسجيل الصوتي"></audio><button class="mini-btn" type="button" data-switch-audio="enhanced" aria-pressed="false" style="margin-top:13px">استمع إلى المحسّن</button></div></div><p class="status" id="audio-switch-status" aria-live="polite" style="margin-top:11px">يُوقف المقطع الأول عند الانتقال إلى المقطع الآخر.</p></div>
+<div class="note" style="margin-top:18px">جوانب التقييم: وضوح الكلام، مستوى الضجيج، الصدى، والمحافظة على الخصائص الطبيعية للصوت. سجّلت التجربة تحسناً سمعياً في الصفاء دون قياس مخبري لنسبة الضجيج.</div></div></section><section class="section"><div class="container"><div class="section-heading"><div><h2>مقارنة الفيديو</h2><p>شاهد النسخة الأصلية والنسخة المعدّة بعد المعالجة والمونتاج.</p></div></div><div class="grid-two"><article class="media-panel"><h3>الفيديو الأصلي</h3><div class="video-box"><video controls playsinline preload="none" data-kind="original" aria-label="الفيديو"></video></div></article><article class="media-panel"><h3>الفيديو المعدّ</h3><div class="video-box"><video controls playsinline preload="none" data-kind="enhanced" data-captions="true" aria-label="الفيديو"></video></div></article></div></div></section></main>
+<footer class="footer"><div class="container footer-inner"><span><strong>أحمد المصري | Ahmad Almasri</strong> · مشروع الوسائط المتعددة</span><span>الجامعة الافتراضية السورية · ماجستير تقانات الشبكات (MNT) · الوسائط المتعددة (MMS)</span></div></footer>
+</body></html>

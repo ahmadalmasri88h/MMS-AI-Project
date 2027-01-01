@@ -1,0 +1,14 @@
+/*
+  Optional: if you own a Lama Sans Bold Condensed webfont license, put
+  LamaSans-BoldCondensed.woff2 into assets/fonts/ and uncomment this rule.
+  The installed local font is otherwise selected by theme-light.css.
+  No proprietary font file is included in this project.
+
+@font-face {
+  font-family: "MMS Lama Web";
+  src: url("../fonts/LamaSans-BoldCondensed.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+*/
