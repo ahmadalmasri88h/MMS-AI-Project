@@ -12,7 +12,7 @@ window.MMS = {
   },
   enhanced: {
     imageDir: "inhanced/images/",
-    imageExt: "png",
+    imageExt: "jpg",
     audio: "inhanced/audio/audio-enhanced.wav",
     video: "inhanced/video/multimedia_project.mp4"
   },

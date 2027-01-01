@@ -5,7 +5,7 @@ Add-Type -AssemblyName System.Drawing
 $root = $PSScriptRoot
 $groups = @(
     @{ Name = 'original'; Input = 'original\images'; Ext = '.jpg' },
-    @{ Name = 'enhanced'; Input = 'inhanced\images'; Ext = '.png' }
+    @{ Name = 'enhanced'; Input = 'inhanced\images'; Ext = '.jpg' }
 )
 foreach ($group in $groups) {
     $source = Join-Path $root $group.Input

@@ -11,7 +11,7 @@ $jpegCodec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() |
 if (-not $jpegCodec) { throw 'JPEG encoder not found.' }
 
 foreach ($id in 1..5) {
-    $inputPath = Join-Path $source "$id.png"
+    $inputPath = Join-Path $source "$id.jpg"
     $outputPath = Join-Path $dest "$id.jpg"
     if (-not (Test-Path -LiteralPath $inputPath -PathType Leaf)) { throw "Missing: $inputPath" }
     $img = $null; $bitmap = $null; $graphics = $null; $parameters = $null
