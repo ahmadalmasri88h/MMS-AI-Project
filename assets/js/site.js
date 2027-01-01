@@ -4,6 +4,7 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const imagePath = (kind, id) => config[kind].imageDir + id + "." + config[kind].imageExt;
+  const previewPath = (kind, id) => kind === "enhanced" ? "assets/previews-v5/enhanced/" + id + ".jpg" : imagePath(kind,id);
   const fmtDims = img => img.naturalWidth && img.naturalHeight
     ? img.naturalWidth.toLocaleString("en-US") + " × " + img.naturalHeight.toLocaleString("en-US")
     : "—";
@@ -27,13 +28,15 @@
     const id = Number(img.dataset.id || config.heroPhoto);
     const path = imagePath(kind,id);
     img.addEventListener("error", () => {
+      if (img.getAttribute("src") !== path) { img.src = path; return; }
       img.hidden = true;
       const fallback = document.createElement("div");
       fallback.className = "image-placeholder";
       fallback.textContent = "أضف الصورة في المسار المحدد: " + path;
       img.parentElement.append(fallback);
-    }, {once:true});
-    img.src = path;
+    });
+    img.decoding = "async";
+    img.src = previewPath(kind,id);
   });
   const addCaptionControls = media => {
     const tracks = new Map();
@@ -150,12 +153,46 @@
     let hovering = false;
     const thumbnailButtons = [];
     let errorPanel = null;
+    let generation = 0, fullRequest = null, dimensions = {};
+    const updateDimensions = () => {
+      const id = config.photos[selected].id;
+      const path = imagePath(kind,id);
+      const actual = preview.getAttribute("src") === path && preview.complete && preview.naturalWidth
+        ? preview : dimensions[String(id)];
+      const text = actual ? fmtDims(actual) : "—";
+      $("#photo-dimensions").textContent = "الدقة: " + (text === "—" ? text : text + " بكسل");
+    };
+    if (kind === "enhanced") {
+      fetch("assets/previews-v5/dimensions.json").then(response => {
+        if (!response.ok) throw new Error("Preview metadata unavailable");
+        return response.json();
+      }).then(data => { dimensions = data; updateDimensions(); }).catch(() => {});
+    }
+    // Keep the preview visible while retrieving the full resolution on zoom.
+    function ensureFullResolution() {
+      if (kind !== "enhanced") return;
+      const path = imagePath(kind,config.photos[selected].id);
+      if (preview.getAttribute("src") === path || fullRequest) return;
+      const ticket = generation;
+      const request = new Image();
+      fullRequest = request;
+      request.onload = () => {
+        if (ticket !== generation) return;
+        fullRequest = null;
+        preview.src = path;
+      };
+      request.onerror = () => {
+        if (ticket === generation) fullRequest = null;
+      };
+      request.src = path;
+    }
     const refreshZoom = () => {
       const active = pinned || hovering;
       view.classList.toggle("zooming", active);
       view.setAttribute("aria-pressed", String(pinned));
       zoomToggle.setAttribute("aria-pressed", String(pinned));
       zoomToggle.textContent = pinned ? "إلغاء التكبير" : "تكبير";
+      if(active) ensureFullResolution();
     };
     const positionZoom = event => {
       const r = view.getBoundingClientRect();
@@ -189,12 +226,14 @@
       modal.showModal();
     });
     preview.addEventListener("load",()=>{
-      $("#photo-dimensions").textContent="الدقة: "+fmtDims(preview)+" بكسل";
+      updateDimensions();
       if(errorPanel){errorPanel.remove();errorPanel=null;}
       preview.hidden=false;openFullscreen.disabled=false;
       openImage.removeAttribute("aria-disabled");
     });
     preview.addEventListener("error",()=>{
+      const path = imagePath(kind,config.photos[selected].id);
+      if (preview.getAttribute("src") !== path) { preview.src = path; return; }
       if(errorPanel) errorPanel.remove();
       errorPanel=document.createElement("div");
       errorPanel.className="image-placeholder";
@@ -204,6 +243,8 @@
     });
     function choose(index) {
       selected=index;
+      generation++;
+      fullRequest = null;
       const photo=config.photos[index];
       const path=imagePath(kind,photo.id);
       if(errorPanel){errorPanel.remove();errorPanel=null;}
@@ -218,7 +259,9 @@
       openImage.href=path;
       preview.alt=photo.title;
       preview.hidden=false;
-      preview.src=path;
+      preview.decoding="async";
+      preview.src=previewPath(kind,photo.id);
+      updateDimensions();
       thumbnailButtons.forEach((button,j)=>{
         button.classList.toggle("active",j===index);
         button.setAttribute("aria-pressed",String(j===index));

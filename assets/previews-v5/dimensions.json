@@ -1,0 +1,22 @@
+﻿{
+    "1":  {
+              "naturalHeight":  6825,
+              "naturalWidth":  5120
+          },
+    "2":  {
+              "naturalHeight":  7200,
+              "naturalWidth":  5400
+          },
+    "3":  {
+              "naturalHeight":  5400,
+              "naturalWidth":  7200
+          },
+    "4":  {
+              "naturalHeight":  7200,
+              "naturalWidth":  5400
+          },
+    "5":  {
+              "naturalHeight":  5400,
+              "naturalWidth":  7200
+          }
+}
