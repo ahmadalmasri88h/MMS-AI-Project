@@ -298,6 +298,9 @@
     ];
     const sourceReady = [false,false], sourceFailed = [false,false], viewReady = [false,false];
     let focusX = 0.5, focusY = 0.5, locked = false, drawQueued = false;
+    let dimensions = {}, selectedId = 0, generation = 0;
+    let fullState = "preview", fullRequest = null;
+    const fullButtons = [];
     const clamp = (v, min=0, max=1) => Math.min(max,Math.max(min,v));
     const formatPixels = n => n ? n.toLocaleString("en-US") : "—";
 
@@ -312,28 +315,97 @@
     };
     slider.addEventListener("input",()=>setSplit(slider.value));
 
-    // Use real dimensions, and avoid showing the previous image's measurements during loading.
+    // Show measurements of the actual original/full-resolution files, not the web preview.
     const refresh = () => {
-      const dims = source.map((img,i) => sourceReady[i] ? fmtDims(img) : "—");
-      const counts = source.map((img,i) => sourceReady[i] ? img.naturalWidth*img.naturalHeight : 0);
+      const originalSize = sourceReady[0] && before.complete && before.naturalWidth ? before : null;
+      const enhancedSize = sourceReady[1] && after.complete && after.naturalWidth &&
+        after.getAttribute("src") === imagePath("enhanced", selectedId)
+        ? after : dimensions[String(selectedId)];
+      const sizes = [originalSize, enhancedSize];
+      const dims = sizes.map(img => img ? fmtDims(img) : "—");
+      const counts = sizes.map(img => img ? img.naturalWidth*img.naturalHeight : 0);
       $("#dim-before").textContent = dims[0];
       $("#dim-after").textContent = dims[1];
       $("#pixels-before").textContent = formatPixels(counts[0]);
       $("#pixels-after").textContent = formatPixels(counts[1]);
       $("#ratio").textContent = counts[0] && counts[1] ? (counts[1]/counts[0]).toLocaleString("en-US",{maximumFractionDigits:2})+"×" : "—";
       views.forEach((v,i)=>{v.dim.textContent=dims[i];});
+      const messages = {
+        preview: "معاينة سريعة. حمّل الدقة الكاملة لتحليل التفاصيل بدقة.",
+        loading: "جارٍ تحميل الدقة الكاملة… يمكنك متابعة استخدام المعاينة.",
+        full: "تعرض المقارنة الآن الملفات بالدقة الكاملة.",
+        error: "تعذّر تحميل الدقة الكاملة. يمكنك إعادة المحاولة."
+      };
+      const labels = {
+        preview: "تحميل الدقة الكاملة",
+        loading: "جارٍ التحميل…",
+        full: "الدقة الكاملة مفعّلة",
+        error: "إعادة تحميل الدقة الكاملة"
+      };
       const failed = sourceFailed.map((f,i)=>f ? ["الأصلية","المعالجة"][i] : "").filter(Boolean);
-      $("#compare-status").textContent = failed.length ? "تعذّر فتح الصورة " + failed.join(" و") + ". تحقق من المجلد والاسم." : "";
-      if(sourceReady.every(Boolean)) {
-        const a=before.naturalWidth/before.naturalHeight, b=after.naturalWidth/after.naturalHeight;
-        $("#detail-status").textContent = Math.abs(a/b-1)>.01 ? "تنبيه: نسب أبعاد الصورتين مختلفة؛ قد لا تتطابق المنطقة تماماً." : "";
-      } else {
-        $("#detail-status").textContent = "";
+      const failure = failed.length ? "تعذّر فتح الصورة " + failed.join(" و") + ". " : "";
+      $("#compare-status").textContent = failure + messages[fullState];
+      let detailMessage = messages[fullState];
+      if (counts.every(n=>n>0)) {
+        const a=sizes[0].naturalWidth/sizes[0].naturalHeight, b=sizes[1].naturalWidth/sizes[1].naturalHeight;
+        if(Math.abs(a/b-1)>.01) detailMessage += " تنبيه: نسب أبعاد الصورتين مختلفة؛ قد لا تتطابق المنطقة تماماً.";
       }
+      $("#detail-status").textContent = detailMessage;
+      fullButtons.forEach(btn=>{
+        btn.textContent=labels[fullState];
+        btn.disabled=fullState==="loading" || fullState==="full";
+      });
     };
 
+    // The preview stays visible while the user-requested high-resolution PNG downloads.
+    // Updating both panes preserves the selected position and zoom.
+    function requestFullResolution() {
+      if(fullState==="loading" || fullState==="full") return;
+      const current = generation, path = imagePath("enhanced", selectedId);
+      const request = new Image();
+      fullRequest = request;
+      fullState = "loading";
+      refresh();
+      request.onload = () => {
+        if(current !== generation) return;
+        fullRequest = null;
+        after.src = path;
+        views[1].img.src = path;
+        fullState = "full";
+        refresh();
+        queueDraw();
+      };
+      request.onerror = () => {
+        if(current !== generation) return;
+        fullRequest = null;
+        fullState = "error";
+        refresh();
+      };
+      request.src = path;
+    }
+    function createFullButton() {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "mini-btn";
+      btn.textContent = "تحميل الدقة الكاملة";
+      btn.addEventListener("click", requestFullResolution);
+      fullButtons.push(btn);
+      return btn;
+    }
+    const topFullButton = createFullButton();
+    topFullButton.id = "compare-full-resolution";
+    topFullButton.style.marginTop = "8px";
+    $("#compare-status").insertAdjacentElement("afterend", topFullButton);
+    const detailFullButton = createFullButton();
+    detailFullButton.id = "detail-full-resolution";
+    $(".detail-actions",detail).append(detailFullButton);
+    fetch("assets/previews-v5/dimensions.json").then(response=>{
+      if(!response.ok) throw new Error("Preview metadata unavailable");
+      return response.json();
+    }).then(data=>{dimensions=data;refresh();}).catch(()=>{});
+
     // Both detail panes display the same normalized source position and zoom.
-    // The full-resolution files are used, not thumbnails or upscaled screen captures.
+    // Web previews are used until the full-resolution button is pressed.
     const renderViews = () => {
       drawQueued = false;
       const scale = Number(detailZoom.value)/100;
@@ -407,15 +479,30 @@
 
     source.forEach((img,i)=>{
       img.addEventListener("load",()=>{ sourceReady[i]=true;sourceFailed[i]=false;refresh(); });
-      img.addEventListener("error",()=>{ sourceReady[i]=false;sourceFailed[i]=true;refresh(); });
+      img.addEventListener("error",()=>{
+        sourceReady[i]=false;sourceFailed[i]=true;
+        if(i===1 && img.getAttribute("src")===imagePath("enhanced",selectedId)){
+          fullState="error";
+          img.src=previewPath("enhanced",selectedId);
+          views[1].img.src=previewPath("enhanced",selectedId);
+        }
+        refresh();
+      });
     });
     const changePhoto = () => {
       const id = Number(select.value);
+      generation++;
+      selectedId=id;
+      if(fullRequest){
+        fullRequest.onload=null; fullRequest.onerror=null;
+        fullRequest.removeAttribute("src"); fullRequest=null;
+      }
+      fullState="preview";
       sourceReady.fill(false);sourceFailed.fill(false);viewReady.fill(false);
       refresh();
       setLocked(false);setFocus(.5,.5);setSplit(50);
-      const urls=[imagePath("original",id),imagePath("enhanced",id)];
-      // Use the same image pair for the split slider and the detailed synchronized view.
+      const urls=[imagePath("original",id),previewPath("enhanced",id)];
+      // Match the same pair in the split slider and synchronized detail view.
       views.forEach((v,i)=>{
         const placeholder=$(".detail-placeholder",v.view);
         placeholder.textContent="جارٍ تحميل الصورة…";placeholder.hidden=false;v.img.hidden=true;
